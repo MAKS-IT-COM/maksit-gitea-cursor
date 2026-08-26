@@ -6,7 +6,7 @@ This plugin talks to **your** Gitea instance with **your** personal access token
 
 Email **security-reports@cursor.com** if the issue is in how Cursor loads plugins.
 
-For this repository, open a private security advisory on [MAKS-IT-COM/maksit-gitea-cursor](https://github.com/MAKS-IT-COM/maksit-gitea-cursor), or email [commercial@maks-it.com](mailto:commercial@maks-it.com). Do not file a public issue that includes tokens, secrets, or a working exploit.
+For this repository, open a private security advisory on [MAKS-IT-COM/maksit-gitea-cursor](https://github.com/MAKS-IT-COM/maksit-gitea-cursor), or email [maksym.sadovnychyy@gmail.com](mailto:maksym.sadovnychyy@gmail.com). Do not file a public issue that includes tokens, secrets, or a working exploit.
 
 ## What this plugin does
 

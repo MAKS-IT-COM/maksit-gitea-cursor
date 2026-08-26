@@ -5,7 +5,7 @@
   "description": "Gitea integration for Cursor — repositories, issues, pull requests, code review, Actions, and releases on any self-hosted instance.",
   "author": {
     "name": "Maks IT",
-    "email": "commercial@maks-it.com"
+    "email": "maksym.sadovnychyy@gmail.com"
   },
   "homepage": "https://github.com/MAKS-IT-COM/maksit-gitea-cursor",
   "repository": "https://github.com/MAKS-IT-COM/maksit-gitea-cursor",
