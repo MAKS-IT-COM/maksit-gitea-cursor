@@ -1,0 +1,9061 @@
+[
+  {
+    "operationId": "activitypubPerson",
+    "method": "GET",
+    "path": "/activitypub/user-id/{user-id}",
+    "tag": "activitypub",
+    "summary": "Returns the Person actor for a user",
+    "pathParams": [
+      {
+        "name": "user-id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "activitypubPersonInbox",
+    "method": "POST",
+    "path": "/activitypub/user-id/{user-id}/inbox",
+    "tag": "activitypub",
+    "summary": "Send to the inbox",
+    "pathParams": [
+      {
+        "name": "user-id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminCronList",
+    "method": "GET",
+    "path": "/admin/cron",
+    "tag": "admin",
+    "summary": "List cron tasks",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminCronRun",
+    "method": "POST",
+    "path": "/admin/cron/{task}",
+    "tag": "admin",
+    "summary": "Run cron task",
+    "pathParams": [
+      {
+        "name": "task",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminGetAllEmails",
+    "method": "GET",
+    "path": "/admin/emails",
+    "tag": "admin",
+    "summary": "List all emails",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminSearchEmails",
+    "method": "GET",
+    "path": "/admin/emails/search",
+    "tag": "admin",
+    "summary": "Search all emails",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "q",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminListHooks",
+    "method": "GET",
+    "path": "/admin/hooks",
+    "tag": "admin",
+    "summary": "List system's webhooks",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminCreateHook",
+    "method": "POST",
+    "path": "/admin/hooks",
+    "tag": "admin",
+    "summary": "Create a hook",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "adminGetHook",
+    "method": "GET",
+    "path": "/admin/hooks/{id}",
+    "tag": "admin",
+    "summary": "Get a hook",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminDeleteHook",
+    "method": "DELETE",
+    "path": "/admin/hooks/{id}",
+    "tag": "admin",
+    "summary": "Delete a hook",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminEditHook",
+    "method": "PATCH",
+    "path": "/admin/hooks/{id}",
+    "tag": "admin",
+    "summary": "Update a hook",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "adminGetAllOrgs",
+    "method": "GET",
+    "path": "/admin/orgs",
+    "tag": "admin",
+    "summary": "List all organizations",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminGetRunnerRegistrationToken",
+    "method": "GET",
+    "path": "/admin/runners/registration-token",
+    "tag": "admin",
+    "summary": "Get an global actions runner registration token",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminUnadoptedList",
+    "method": "GET",
+    "path": "/admin/unadopted",
+    "tag": "admin",
+    "summary": "List unadopted repositories",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      },
+      {
+        "name": "pattern",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminAdoptRepository",
+    "method": "POST",
+    "path": "/admin/unadopted/{owner}/{repo}",
+    "tag": "admin",
+    "summary": "Adopt unadopted files as a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminDeleteUnadoptedRepository",
+    "method": "DELETE",
+    "path": "/admin/unadopted/{owner}/{repo}",
+    "tag": "admin",
+    "summary": "Delete unadopted files",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminSearchUsers",
+    "method": "GET",
+    "path": "/admin/users",
+    "tag": "admin",
+    "summary": "Search users according filter conditions",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "source_id",
+        "required": false
+      },
+      {
+        "name": "login_name",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminCreateUser",
+    "method": "POST",
+    "path": "/admin/users",
+    "tag": "admin",
+    "summary": "Create a user",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "adminDeleteUser",
+    "method": "DELETE",
+    "path": "/admin/users/{username}",
+    "tag": "admin",
+    "summary": "Delete a user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "purge",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminEditUser",
+    "method": "PATCH",
+    "path": "/admin/users/{username}",
+    "tag": "admin",
+    "summary": "Edit an existing user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "adminListUserBadges",
+    "method": "GET",
+    "path": "/admin/users/{username}/badges",
+    "tag": "admin",
+    "summary": "List a user's badges",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminAddUserBadges",
+    "method": "POST",
+    "path": "/admin/users/{username}/badges",
+    "tag": "admin",
+    "summary": "Add a badge to a user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "adminDeleteUserBadges",
+    "method": "DELETE",
+    "path": "/admin/users/{username}/badges",
+    "tag": "admin",
+    "summary": "Remove a badge from a user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "adminCreatePublicKey",
+    "method": "POST",
+    "path": "/admin/users/{username}/keys",
+    "tag": "admin",
+    "summary": "Add a public key on behalf of a user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "adminDeleteUserPublicKey",
+    "method": "DELETE",
+    "path": "/admin/users/{username}/keys/{id}",
+    "tag": "admin",
+    "summary": "Delete a user's public key",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "adminCreateOrg",
+    "method": "POST",
+    "path": "/admin/users/{username}/orgs",
+    "tag": "admin",
+    "summary": "Create an organization",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "adminRenameUser",
+    "method": "POST",
+    "path": "/admin/users/{username}/rename",
+    "tag": "admin",
+    "summary": "Rename a user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "adminCreateRepo",
+    "method": "POST",
+    "path": "/admin/users/{username}/repos",
+    "tag": "admin",
+    "summary": "Create a repository on behalf of a user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "listGitignoresTemplates",
+    "method": "GET",
+    "path": "/gitignore/templates",
+    "tag": "miscellaneous",
+    "summary": "Returns a list of all gitignore templates",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getGitignoreTemplateInfo",
+    "method": "GET",
+    "path": "/gitignore/templates/{name}",
+    "tag": "miscellaneous",
+    "summary": "Returns information about a gitignore template",
+    "pathParams": [
+      {
+        "name": "name",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "listLabelTemplates",
+    "method": "GET",
+    "path": "/label/templates",
+    "tag": "miscellaneous",
+    "summary": "Returns a list of all label templates",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getLabelTemplateInfo",
+    "method": "GET",
+    "path": "/label/templates/{name}",
+    "tag": "miscellaneous",
+    "summary": "Returns all labels in a template",
+    "pathParams": [
+      {
+        "name": "name",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "listLicenseTemplates",
+    "method": "GET",
+    "path": "/licenses",
+    "tag": "miscellaneous",
+    "summary": "Returns a list of all license templates",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getLicenseTemplateInfo",
+    "method": "GET",
+    "path": "/licenses/{name}",
+    "tag": "miscellaneous",
+    "summary": "Returns information about a license template",
+    "pathParams": [
+      {
+        "name": "name",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "renderMarkdown",
+    "method": "POST",
+    "path": "/markdown",
+    "tag": "miscellaneous",
+    "summary": "Render a markdown document as HTML",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "renderMarkdownRaw",
+    "method": "POST",
+    "path": "/markdown/raw",
+    "tag": "miscellaneous",
+    "summary": "Render raw markdown as HTML",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "renderMarkup",
+    "method": "POST",
+    "path": "/markup",
+    "tag": "miscellaneous",
+    "summary": "Render a markup document as HTML",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "getNodeInfo",
+    "method": "GET",
+    "path": "/nodeinfo",
+    "tag": "miscellaneous",
+    "summary": "Returns the nodeinfo of the Gitea application",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "notifyGetList",
+    "method": "GET",
+    "path": "/notifications",
+    "tag": "notification",
+    "summary": "List users's notification threads",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "all",
+        "required": false
+      },
+      {
+        "name": "status-types",
+        "required": false
+      },
+      {
+        "name": "subject-type",
+        "required": false
+      },
+      {
+        "name": "since",
+        "required": false
+      },
+      {
+        "name": "before",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "notifyReadList",
+    "method": "PUT",
+    "path": "/notifications",
+    "tag": "notification",
+    "summary": "Mark notification threads as read, pinned or unread",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "last_read_at",
+        "required": false
+      },
+      {
+        "name": "all",
+        "required": false
+      },
+      {
+        "name": "status-types",
+        "required": false
+      },
+      {
+        "name": "to-status",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "notifyNewAvailable",
+    "method": "GET",
+    "path": "/notifications/new",
+    "tag": "notification",
+    "summary": "Check if unread notifications exist",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "notifyGetThread",
+    "method": "GET",
+    "path": "/notifications/threads/{id}",
+    "tag": "notification",
+    "summary": "Get notification thread by ID",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "notifyReadThread",
+    "method": "PATCH",
+    "path": "/notifications/threads/{id}",
+    "tag": "notification",
+    "summary": "Mark notification thread as read by ID",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "to-status",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "createOrgRepoDeprecated",
+    "method": "POST",
+    "path": "/org/{org}/repos",
+    "tag": "organization",
+    "summary": "Create a repository in an organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "orgGetAll",
+    "method": "GET",
+    "path": "/orgs",
+    "tag": "organization",
+    "summary": "Get list of organizations",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgCreate",
+    "method": "POST",
+    "path": "/orgs",
+    "tag": "organization",
+    "summary": "Create an organization",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "orgGet",
+    "method": "GET",
+    "path": "/orgs/{org}",
+    "tag": "organization",
+    "summary": "Get an organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgDelete",
+    "method": "DELETE",
+    "path": "/orgs/{org}",
+    "tag": "organization",
+    "summary": "Delete an organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgEdit",
+    "method": "PATCH",
+    "path": "/orgs/{org}",
+    "tag": "organization",
+    "summary": "Edit an organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "orgGetRunnerRegistrationToken",
+    "method": "GET",
+    "path": "/orgs/{org}/actions/runners/registration-token",
+    "tag": "organization",
+    "summary": "Get an organization's actions runner registration token",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgListActionsSecrets",
+    "method": "GET",
+    "path": "/orgs/{org}/actions/secrets",
+    "tag": "organization",
+    "summary": "List an organization's actions secrets",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "updateOrgSecret",
+    "method": "PUT",
+    "path": "/orgs/{org}/actions/secrets/{secretname}",
+    "tag": "organization",
+    "summary": "Create or Update a secret value in an organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "secretname",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "deleteOrgSecret",
+    "method": "DELETE",
+    "path": "/orgs/{org}/actions/secrets/{secretname}",
+    "tag": "organization",
+    "summary": "Delete a secret in an organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "secretname",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getOrgVariablesList",
+    "method": "GET",
+    "path": "/orgs/{org}/actions/variables",
+    "tag": "organization",
+    "summary": "Get an org-level variables list",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "getOrgVariable",
+    "method": "GET",
+    "path": "/orgs/{org}/actions/variables/{variablename}",
+    "tag": "organization",
+    "summary": "Get an org-level variable",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "variablename",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "updateOrgVariable",
+    "method": "PUT",
+    "path": "/orgs/{org}/actions/variables/{variablename}",
+    "tag": "organization",
+    "summary": "Update an org-level variable",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "variablename",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "createOrgVariable",
+    "method": "POST",
+    "path": "/orgs/{org}/actions/variables/{variablename}",
+    "tag": "organization",
+    "summary": "Create an org-level variable",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "variablename",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "deleteOrgVariable",
+    "method": "DELETE",
+    "path": "/orgs/{org}/actions/variables/{variablename}",
+    "tag": "organization",
+    "summary": "Delete an org-level variable",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "variablename",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgListActivityFeeds",
+    "method": "GET",
+    "path": "/orgs/{org}/activities/feeds",
+    "tag": "organization",
+    "summary": "List an organization's activity feeds",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "date",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgUpdateAvatar",
+    "method": "POST",
+    "path": "/orgs/{org}/avatar",
+    "tag": "organization",
+    "summary": "Update Avatar",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "orgDeleteAvatar",
+    "method": "DELETE",
+    "path": "/orgs/{org}/avatar",
+    "tag": "organization",
+    "summary": "Delete Avatar",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "organizationListBlocks",
+    "method": "GET",
+    "path": "/orgs/{org}/blocks",
+    "tag": "organization",
+    "summary": "List users blocked by the organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "organizationCheckUserBlock",
+    "method": "GET",
+    "path": "/orgs/{org}/blocks/{username}",
+    "tag": "organization",
+    "summary": "Check if a user is blocked by the organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "organizationBlockUser",
+    "method": "PUT",
+    "path": "/orgs/{org}/blocks/{username}",
+    "tag": "organization",
+    "summary": "Block a user",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "note",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "organizationUnblockUser",
+    "method": "DELETE",
+    "path": "/orgs/{org}/blocks/{username}",
+    "tag": "organization",
+    "summary": "Unblock a user",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgListHooks",
+    "method": "GET",
+    "path": "/orgs/{org}/hooks",
+    "tag": "organization",
+    "summary": "List an organization's webhooks",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgCreateHook",
+    "method": "POST",
+    "path": "/orgs/{org}/hooks",
+    "tag": "organization",
+    "summary": "Create a hook",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "orgGetHook",
+    "method": "GET",
+    "path": "/orgs/{org}/hooks/{id}",
+    "tag": "organization",
+    "summary": "Get a hook",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgDeleteHook",
+    "method": "DELETE",
+    "path": "/orgs/{org}/hooks/{id}",
+    "tag": "organization",
+    "summary": "Delete a hook",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgEditHook",
+    "method": "PATCH",
+    "path": "/orgs/{org}/hooks/{id}",
+    "tag": "organization",
+    "summary": "Update a hook",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "orgListLabels",
+    "method": "GET",
+    "path": "/orgs/{org}/labels",
+    "tag": "organization",
+    "summary": "List an organization's labels",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgCreateLabel",
+    "method": "POST",
+    "path": "/orgs/{org}/labels",
+    "tag": "organization",
+    "summary": "Create a label for an organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "orgGetLabel",
+    "method": "GET",
+    "path": "/orgs/{org}/labels/{id}",
+    "tag": "organization",
+    "summary": "Get a single label",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgDeleteLabel",
+    "method": "DELETE",
+    "path": "/orgs/{org}/labels/{id}",
+    "tag": "organization",
+    "summary": "Delete a label",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgEditLabel",
+    "method": "PATCH",
+    "path": "/orgs/{org}/labels/{id}",
+    "tag": "organization",
+    "summary": "Update a label",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "orgListMembers",
+    "method": "GET",
+    "path": "/orgs/{org}/members",
+    "tag": "organization",
+    "summary": "List an organization's members",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgIsMember",
+    "method": "GET",
+    "path": "/orgs/{org}/members/{username}",
+    "tag": "organization",
+    "summary": "Check if a user is a member of an organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgDeleteMember",
+    "method": "DELETE",
+    "path": "/orgs/{org}/members/{username}",
+    "tag": "organization",
+    "summary": "Remove a member from an organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgListPublicMembers",
+    "method": "GET",
+    "path": "/orgs/{org}/public_members",
+    "tag": "organization",
+    "summary": "List an organization's public members",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgIsPublicMember",
+    "method": "GET",
+    "path": "/orgs/{org}/public_members/{username}",
+    "tag": "organization",
+    "summary": "Check if a user is a public member of an organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgPublicizeMember",
+    "method": "PUT",
+    "path": "/orgs/{org}/public_members/{username}",
+    "tag": "organization",
+    "summary": "Publicize a user's membership",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgConcealMember",
+    "method": "DELETE",
+    "path": "/orgs/{org}/public_members/{username}",
+    "tag": "organization",
+    "summary": "Conceal a user's membership",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgListRepos",
+    "method": "GET",
+    "path": "/orgs/{org}/repos",
+    "tag": "organization",
+    "summary": "List an organization's repos",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "createOrgRepo",
+    "method": "POST",
+    "path": "/orgs/{org}/repos",
+    "tag": "organization",
+    "summary": "Create a repository in an organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "orgListTeams",
+    "method": "GET",
+    "path": "/orgs/{org}/teams",
+    "tag": "organization",
+    "summary": "List an organization's teams",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgCreateTeam",
+    "method": "POST",
+    "path": "/orgs/{org}/teams",
+    "tag": "organization",
+    "summary": "Create a team",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "teamSearch",
+    "method": "GET",
+    "path": "/orgs/{org}/teams/search",
+    "tag": "organization",
+    "summary": "Search for teams within an organization",
+    "pathParams": [
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "q",
+        "required": false
+      },
+      {
+        "name": "include_desc",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "listPackages",
+    "method": "GET",
+    "path": "/packages/{owner}",
+    "tag": "package",
+    "summary": "Gets all packages of an owner",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      },
+      {
+        "name": "type",
+        "required": false
+      },
+      {
+        "name": "q",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "getPackage",
+    "method": "GET",
+    "path": "/packages/{owner}/{type}/{name}/{version}",
+    "tag": "package",
+    "summary": "Gets a package",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "type",
+        "required": true
+      },
+      {
+        "name": "name",
+        "required": true
+      },
+      {
+        "name": "version",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "deletePackage",
+    "method": "DELETE",
+    "path": "/packages/{owner}/{type}/{name}/{version}",
+    "tag": "package",
+    "summary": "Delete a package",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "type",
+        "required": true
+      },
+      {
+        "name": "name",
+        "required": true
+      },
+      {
+        "name": "version",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "listPackageFiles",
+    "method": "GET",
+    "path": "/packages/{owner}/{type}/{name}/{version}/files",
+    "tag": "package",
+    "summary": "Gets all files of a package",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "type",
+        "required": true
+      },
+      {
+        "name": "name",
+        "required": true
+      },
+      {
+        "name": "version",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueSearchIssues",
+    "method": "GET",
+    "path": "/repos/issues/search",
+    "tag": "issue",
+    "summary": "Search for issues across the repositories that the user has access to",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "state",
+        "required": false
+      },
+      {
+        "name": "labels",
+        "required": false
+      },
+      {
+        "name": "milestones",
+        "required": false
+      },
+      {
+        "name": "q",
+        "required": false
+      },
+      {
+        "name": "priority_repo_id",
+        "required": false
+      },
+      {
+        "name": "type",
+        "required": false
+      },
+      {
+        "name": "since",
+        "required": false
+      },
+      {
+        "name": "before",
+        "required": false
+      },
+      {
+        "name": "assigned",
+        "required": false
+      },
+      {
+        "name": "created",
+        "required": false
+      },
+      {
+        "name": "mentioned",
+        "required": false
+      },
+      {
+        "name": "review_requested",
+        "required": false
+      },
+      {
+        "name": "reviewed",
+        "required": false
+      },
+      {
+        "name": "owner",
+        "required": false
+      },
+      {
+        "name": "team",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoMigrate",
+    "method": "POST",
+    "path": "/repos/migrate",
+    "tag": "repository",
+    "summary": "Migrate a remote git repository",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoSearch",
+    "method": "GET",
+    "path": "/repos/search",
+    "tag": "repository",
+    "summary": "Search for repositories",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "q",
+        "required": false
+      },
+      {
+        "name": "topic",
+        "required": false
+      },
+      {
+        "name": "includeDesc",
+        "required": false
+      },
+      {
+        "name": "uid",
+        "required": false
+      },
+      {
+        "name": "priority_owner_id",
+        "required": false
+      },
+      {
+        "name": "team_id",
+        "required": false
+      },
+      {
+        "name": "starredBy",
+        "required": false
+      },
+      {
+        "name": "private",
+        "required": false
+      },
+      {
+        "name": "is_private",
+        "required": false
+      },
+      {
+        "name": "template",
+        "required": false
+      },
+      {
+        "name": "archived",
+        "required": false
+      },
+      {
+        "name": "mode",
+        "required": false
+      },
+      {
+        "name": "exclusive",
+        "required": false
+      },
+      {
+        "name": "sort",
+        "required": false
+      },
+      {
+        "name": "order",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGet",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}",
+    "tag": "repository",
+    "summary": "Get a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDelete",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}",
+    "tag": "repository",
+    "summary": "Delete a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoEdit",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}",
+    "tag": "repository",
+    "summary": "Edit a repository's properties. Only fields that are set will be changed.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoListActionsSecrets",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/actions/secrets",
+    "tag": "repository",
+    "summary": "List an repo's actions secrets",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "updateRepoSecret",
+    "method": "PUT",
+    "path": "/repos/{owner}/{repo}/actions/secrets/{secretname}",
+    "tag": "repository",
+    "summary": "Create or Update a secret value in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "secretname",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "deleteRepoSecret",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/actions/secrets/{secretname}",
+    "tag": "repository",
+    "summary": "Delete a secret in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "secretname",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getRepoVariablesList",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/actions/variables",
+    "tag": "repository",
+    "summary": "Get repo-level variables list",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "getRepoVariable",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/actions/variables/{variablename}",
+    "tag": "repository",
+    "summary": "Get a repo-level variable",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "variablename",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "updateRepoVariable",
+    "method": "PUT",
+    "path": "/repos/{owner}/{repo}/actions/variables/{variablename}",
+    "tag": "repository",
+    "summary": "Update a repo-level variable",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "variablename",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "createRepoVariable",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/actions/variables/{variablename}",
+    "tag": "repository",
+    "summary": "Create a repo-level variable",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "variablename",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "deleteRepoVariable",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/actions/variables/{variablename}",
+    "tag": "repository",
+    "summary": "Delete a repo-level variable",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "variablename",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListActivityFeeds",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/activities/feeds",
+    "tag": "repository",
+    "summary": "List a repository's activity feeds",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "date",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetArchive",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/archive/{archive}",
+    "tag": "repository",
+    "summary": "Get an archive of a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "archive",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetAssignees",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/assignees",
+    "tag": "repository",
+    "summary": "Return all users that have write access and can be assigned to issues",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoUpdateAvatar",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/avatar",
+    "tag": "repository",
+    "summary": "Update avatar",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoDeleteAvatar",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/avatar",
+    "tag": "repository",
+    "summary": "Delete avatar",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListBranchProtection",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/branch_protections",
+    "tag": "repository",
+    "summary": "List branch protections for a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCreateBranchProtection",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/branch_protections",
+    "tag": "repository",
+    "summary": "Create a branch protections for a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetBranchProtection",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/branch_protections/{name}",
+    "tag": "repository",
+    "summary": "Get a specific branch protection for the repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "name",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteBranchProtection",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/branch_protections/{name}",
+    "tag": "repository",
+    "summary": "Delete a specific branch protection for the repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "name",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoEditBranchProtection",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/branch_protections/{name}",
+    "tag": "repository",
+    "summary": "Edit a branch protections for a repository. Only fields that are set will be changed",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "name",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoListBranches",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/branches",
+    "tag": "repository",
+    "summary": "List a repository's branches",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCreateBranch",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/branches",
+    "tag": "repository",
+    "summary": "Create a branch",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetBranch",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/branches/{branch}",
+    "tag": "repository",
+    "summary": "Retrieve a specific branch from a repository, including its effective branch protection",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "branch",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteBranch",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/branches/{branch}",
+    "tag": "repository",
+    "summary": "Delete a specific branch from a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "branch",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListCollaborators",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/collaborators",
+    "tag": "repository",
+    "summary": "List a repository's collaborators",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCheckCollaborator",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/collaborators/{collaborator}",
+    "tag": "repository",
+    "summary": "Check if a user is a collaborator of a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "collaborator",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoAddCollaborator",
+    "method": "PUT",
+    "path": "/repos/{owner}/{repo}/collaborators/{collaborator}",
+    "tag": "repository",
+    "summary": "Add a collaborator to a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "collaborator",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoDeleteCollaborator",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/collaborators/{collaborator}",
+    "tag": "repository",
+    "summary": "Delete a collaborator from a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "collaborator",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetRepoPermissions",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/collaborators/{collaborator}/permission",
+    "tag": "repository",
+    "summary": "Get repository permissions for a user",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "collaborator",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetAllCommits",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/commits",
+    "tag": "repository",
+    "summary": "Get a list of all commits from a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "sha",
+        "required": false
+      },
+      {
+        "name": "path",
+        "required": false
+      },
+      {
+        "name": "stat",
+        "required": false
+      },
+      {
+        "name": "verification",
+        "required": false
+      },
+      {
+        "name": "files",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      },
+      {
+        "name": "not",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetCombinedStatusByRef",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/commits/{ref}/status",
+    "tag": "repository",
+    "summary": "Get a commit's combined status, by branch/tag/commit reference",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "ref",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListStatusesByRef",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/commits/{ref}/statuses",
+    "tag": "repository",
+    "summary": "Get a commit's statuses, by branch/tag/commit reference",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "ref",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "sort",
+        "required": false
+      },
+      {
+        "name": "state",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetCommitPullRequest",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/commits/{sha}/pull",
+    "tag": "repository",
+    "summary": "Get the pull request of the commit",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "sha",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCompareDiff",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/compare/{basehead}",
+    "tag": "repository",
+    "summary": "Get commit comparison information",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "basehead",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetContentsList",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/contents",
+    "tag": "repository",
+    "summary": "Gets the metadata of all the entries of the root dir",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "ref",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoChangeFiles",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/contents",
+    "tag": "repository",
+    "summary": "Modify multiple files in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetContents",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/contents/{filepath}",
+    "tag": "repository",
+    "summary": "Gets the metadata and contents (if a file) of an entry in a repository, or a list of entries if a dir",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "filepath",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "ref",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoUpdateFile",
+    "method": "PUT",
+    "path": "/repos/{owner}/{repo}/contents/{filepath}",
+    "tag": "repository",
+    "summary": "Update a file in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "filepath",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoCreateFile",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/contents/{filepath}",
+    "tag": "repository",
+    "summary": "Create a file in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "filepath",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoDeleteFile",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/contents/{filepath}",
+    "tag": "repository",
+    "summary": "Delete a file in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "filepath",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoApplyDiffPatch",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/diffpatch",
+    "tag": "repository",
+    "summary": "Apply diff patch to repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetEditorConfig",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/editorconfig/{filepath}",
+    "tag": "repository",
+    "summary": "Get the EditorConfig definitions of a file in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "filepath",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "ref",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "listForks",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/forks",
+    "tag": "repository",
+    "summary": "List a repository's forks",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "createFork",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/forks",
+    "tag": "repository",
+    "summary": "Fork a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "GetBlob",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/git/blobs/{sha}",
+    "tag": "repository",
+    "summary": "Gets the blob of a repository.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "sha",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetSingleCommit",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/git/commits/{sha}",
+    "tag": "repository",
+    "summary": "Get a single commit from a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "sha",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "stat",
+        "required": false
+      },
+      {
+        "name": "verification",
+        "required": false
+      },
+      {
+        "name": "files",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDownloadCommitDiffOrPatch",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/git/commits/{sha}.{diffType}",
+    "tag": "repository",
+    "summary": "Get a commit's diff or patch",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "sha",
+        "required": true
+      },
+      {
+        "name": "diffType",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetNote",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/git/notes/{sha}",
+    "tag": "repository",
+    "summary": "Get a note corresponding to a single commit from a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "sha",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "verification",
+        "required": false
+      },
+      {
+        "name": "files",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListAllGitRefs",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/git/refs",
+    "tag": "repository",
+    "summary": "Get specified ref or filtered repository's refs",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListGitRefs",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/git/refs/{ref}",
+    "tag": "repository",
+    "summary": "Get specified ref or filtered repository's refs",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "ref",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "GetAnnotatedTag",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/git/tags/{sha}",
+    "tag": "repository",
+    "summary": "Gets the tag object of an annotated tag (not lightweight tags)",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "sha",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "GetTree",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/git/trees/{sha}",
+    "tag": "repository",
+    "summary": "Gets the tree of a repository.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "sha",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "recursive",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "per_page",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListHooks",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/hooks",
+    "tag": "repository",
+    "summary": "List the hooks in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCreateHook",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/hooks",
+    "tag": "repository",
+    "summary": "Create a hook",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoListGitHooks",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/hooks/git",
+    "tag": "repository",
+    "summary": "List the Git hooks in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetGitHook",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/hooks/git/{id}",
+    "tag": "repository",
+    "summary": "Get a Git hook",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteGitHook",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/hooks/git/{id}",
+    "tag": "repository",
+    "summary": "Delete a Git hook in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoEditGitHook",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/hooks/git/{id}",
+    "tag": "repository",
+    "summary": "Edit a Git hook in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetHook",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/hooks/{id}",
+    "tag": "repository",
+    "summary": "Get a hook",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteHook",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/hooks/{id}",
+    "tag": "repository",
+    "summary": "Delete a hook in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoEditHook",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/hooks/{id}",
+    "tag": "repository",
+    "summary": "Edit a hook in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoTestHook",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/hooks/{id}/tests",
+    "tag": "repository",
+    "summary": "Test a push webhook",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "ref",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetIssueConfig",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issue_config",
+    "tag": "repository",
+    "summary": "Returns the issue config for a repo",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoValidateIssueConfig",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issue_config/validate",
+    "tag": "repository",
+    "summary": "Returns the validation information for a issue config",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetIssueTemplates",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issue_templates",
+    "tag": "repository",
+    "summary": "Get available issue templates for a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueListIssues",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues",
+    "tag": "issue",
+    "summary": "List a repository's issues",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "state",
+        "required": false
+      },
+      {
+        "name": "labels",
+        "required": false
+      },
+      {
+        "name": "q",
+        "required": false
+      },
+      {
+        "name": "type",
+        "required": false
+      },
+      {
+        "name": "milestones",
+        "required": false
+      },
+      {
+        "name": "since",
+        "required": false
+      },
+      {
+        "name": "before",
+        "required": false
+      },
+      {
+        "name": "created_by",
+        "required": false
+      },
+      {
+        "name": "assigned_by",
+        "required": false
+      },
+      {
+        "name": "mentioned_by",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueCreateIssue",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues",
+    "tag": "issue",
+    "summary": "Create an issue. If using deadline only the date will be taken into account, and time of day ignored.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueGetRepoComments",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/comments",
+    "tag": "issue",
+    "summary": "List all comments in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "since",
+        "required": false
+      },
+      {
+        "name": "before",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueGetComment",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/comments/{id}",
+    "tag": "issue",
+    "summary": "Get a comment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueDeleteComment",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/comments/{id}",
+    "tag": "issue",
+    "summary": "Delete a comment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueEditComment",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/issues/comments/{id}",
+    "tag": "issue",
+    "summary": "Edit a comment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueListIssueCommentAttachments",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/comments/{id}/assets",
+    "tag": "issue",
+    "summary": "List comment's attachments",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueCreateIssueCommentAttachment",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/comments/{id}/assets",
+    "tag": "issue",
+    "summary": "Create a comment attachment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "name",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueGetIssueCommentAttachment",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/comments/{id}/assets/{attachment_id}",
+    "tag": "issue",
+    "summary": "Get a comment attachment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      },
+      {
+        "name": "attachment_id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueDeleteIssueCommentAttachment",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/comments/{id}/assets/{attachment_id}",
+    "tag": "issue",
+    "summary": "Delete a comment attachment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      },
+      {
+        "name": "attachment_id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueEditIssueCommentAttachment",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/issues/comments/{id}/assets/{attachment_id}",
+    "tag": "issue",
+    "summary": "Edit a comment attachment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      },
+      {
+        "name": "attachment_id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueGetCommentReactions",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/comments/{id}/reactions",
+    "tag": "issue",
+    "summary": "Get a list of reactions from a comment of an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issuePostCommentReaction",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/comments/{id}/reactions",
+    "tag": "issue",
+    "summary": "Add a reaction to a comment of an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueDeleteCommentReaction",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/comments/{id}/reactions",
+    "tag": "issue",
+    "summary": "Remove a reaction from a comment of an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoListPinnedIssues",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/pinned",
+    "tag": "repository",
+    "summary": "List a repo's pinned issues",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueGetIssue",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/{index}",
+    "tag": "issue",
+    "summary": "Get an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueDelete",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}",
+    "tag": "issue",
+    "summary": "Delete an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueEditIssue",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/issues/{index}",
+    "tag": "issue",
+    "summary": "Edit an issue. If using deadline only the date will be taken into account, and time of day ignored.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueListIssueAttachments",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/{index}/assets",
+    "tag": "issue",
+    "summary": "List issue's attachments",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueCreateIssueAttachment",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/{index}/assets",
+    "tag": "issue",
+    "summary": "Create an issue attachment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "name",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueGetIssueAttachment",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/{index}/assets/{attachment_id}",
+    "tag": "issue",
+    "summary": "Get an issue attachment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "attachment_id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueDeleteIssueAttachment",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}/assets/{attachment_id}",
+    "tag": "issue",
+    "summary": "Delete an issue attachment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "attachment_id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueEditIssueAttachment",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/issues/{index}/assets/{attachment_id}",
+    "tag": "issue",
+    "summary": "Edit an issue attachment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "attachment_id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueListBlocks",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/{index}/blocks",
+    "tag": "issue",
+    "summary": "List issues that are blocked by this issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueCreateIssueBlocking",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/{index}/blocks",
+    "tag": "issue",
+    "summary": "Block the issue given in the body by the issue in path",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueRemoveIssueBlocking",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}/blocks",
+    "tag": "issue",
+    "summary": "Unblock the issue given in the body by the issue in path",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueGetComments",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/{index}/comments",
+    "tag": "issue",
+    "summary": "List all comments on an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "since",
+        "required": false
+      },
+      {
+        "name": "before",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueCreateComment",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/{index}/comments",
+    "tag": "issue",
+    "summary": "Add a comment to an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueDeleteCommentDeprecated",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}/comments/{id}",
+    "tag": "issue",
+    "summary": "Delete a comment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueEditCommentDeprecated",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/issues/{index}/comments/{id}",
+    "tag": "issue",
+    "summary": "Edit a comment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueEditIssueDeadline",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/{index}/deadline",
+    "tag": "issue",
+    "summary": "Set an issue deadline. If set to null, the deadline is deleted. If using deadline only the date will be taken into account, and time of day ignored.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueListIssueDependencies",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/{index}/dependencies",
+    "tag": "issue",
+    "summary": "List an issue's dependencies, i.e all issues that block this issue.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueCreateIssueDependencies",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/{index}/dependencies",
+    "tag": "issue",
+    "summary": "Make the issue in the url depend on the issue in the form.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueRemoveIssueDependencies",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}/dependencies",
+    "tag": "issue",
+    "summary": "Remove an issue dependency",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueGetLabels",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/{index}/labels",
+    "tag": "issue",
+    "summary": "Get an issue's labels",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueReplaceLabels",
+    "method": "PUT",
+    "path": "/repos/{owner}/{repo}/issues/{index}/labels",
+    "tag": "issue",
+    "summary": "Replace an issue's labels",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueAddLabel",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/{index}/labels",
+    "tag": "issue",
+    "summary": "Add a label to an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueClearLabels",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}/labels",
+    "tag": "issue",
+    "summary": "Remove all labels from an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueRemoveLabel",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}/labels/{id}",
+    "tag": "issue",
+    "summary": "Remove a label from an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "pinIssue",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/{index}/pin",
+    "tag": "issue",
+    "summary": "Pin an Issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "unpinIssue",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}/pin",
+    "tag": "issue",
+    "summary": "Unpin an Issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "moveIssuePin",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/issues/{index}/pin/{position}",
+    "tag": "issue",
+    "summary": "Moves the Pin to the given Position",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "position",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueGetIssueReactions",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/{index}/reactions",
+    "tag": "issue",
+    "summary": "Get a list reactions of an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issuePostIssueReaction",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/{index}/reactions",
+    "tag": "issue",
+    "summary": "Add a reaction to an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueDeleteIssueReaction",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}/reactions",
+    "tag": "issue",
+    "summary": "Remove a reaction from an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueDeleteStopWatch",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}/stopwatch/delete",
+    "tag": "issue",
+    "summary": "Delete an issue's existing stopwatch.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueStartStopWatch",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/{index}/stopwatch/start",
+    "tag": "issue",
+    "summary": "Start stopwatch on an issue.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueStopStopWatch",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/{index}/stopwatch/stop",
+    "tag": "issue",
+    "summary": "Stop an issue's existing stopwatch.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueSubscriptions",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/{index}/subscriptions",
+    "tag": "issue",
+    "summary": "Get users who subscribed on an issue.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueCheckSubscription",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/{index}/subscriptions/check",
+    "tag": "issue",
+    "summary": "Check if user is subscribed to an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueAddSubscription",
+    "method": "PUT",
+    "path": "/repos/{owner}/{repo}/issues/{index}/subscriptions/{user}",
+    "tag": "issue",
+    "summary": "Subscribe user to issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "user",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueDeleteSubscription",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}/subscriptions/{user}",
+    "tag": "issue",
+    "summary": "Unsubscribe user from issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "user",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueGetCommentsAndTimeline",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/{index}/timeline",
+    "tag": "issue",
+    "summary": "List all comments and events on an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "since",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      },
+      {
+        "name": "before",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueTrackedTimes",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/issues/{index}/times",
+    "tag": "issue",
+    "summary": "List an issue's tracked times",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "user",
+        "required": false
+      },
+      {
+        "name": "since",
+        "required": false
+      },
+      {
+        "name": "before",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueAddTime",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/issues/{index}/times",
+    "tag": "issue",
+    "summary": "Add tracked time to a issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueResetTime",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}/times",
+    "tag": "issue",
+    "summary": "Reset a tracked time of an issue",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueDeleteTime",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/issues/{index}/times/{id}",
+    "tag": "issue",
+    "summary": "Delete specific tracked time",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListKeys",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/keys",
+    "tag": "repository",
+    "summary": "List a repository's keys",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "key_id",
+        "required": false
+      },
+      {
+        "name": "fingerprint",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCreateKey",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/keys",
+    "tag": "repository",
+    "summary": "Add a key to a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetKey",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/keys/{id}",
+    "tag": "repository",
+    "summary": "Get a repository's key by id",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteKey",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/keys/{id}",
+    "tag": "repository",
+    "summary": "Delete a key from a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueListLabels",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/labels",
+    "tag": "issue",
+    "summary": "Get all of a repository's labels",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueCreateLabel",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/labels",
+    "tag": "issue",
+    "summary": "Create a label",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueGetLabel",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/labels/{id}",
+    "tag": "issue",
+    "summary": "Get a single label",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueDeleteLabel",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/labels/{id}",
+    "tag": "issue",
+    "summary": "Delete a label",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueEditLabel",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/labels/{id}",
+    "tag": "issue",
+    "summary": "Update a label",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetLanguages",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/languages",
+    "tag": "repository",
+    "summary": "Get languages and number of bytes of code written",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetRawFileOrLFS",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/media/{filepath}",
+    "tag": "repository",
+    "summary": "Get a file or it's LFS object from a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "filepath",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "ref",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueGetMilestonesList",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/milestones",
+    "tag": "issue",
+    "summary": "Get all of a repository's opened milestones",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "state",
+        "required": false
+      },
+      {
+        "name": "name",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueCreateMilestone",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/milestones",
+    "tag": "issue",
+    "summary": "Create a milestone",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "issueGetMilestone",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/milestones/{id}",
+    "tag": "issue",
+    "summary": "Get a milestone",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueDeleteMilestone",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/milestones/{id}",
+    "tag": "issue",
+    "summary": "Delete a milestone",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "issueEditMilestone",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/milestones/{id}",
+    "tag": "issue",
+    "summary": "Update a milestone",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoMirrorSync",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/mirror-sync",
+    "tag": "repository",
+    "summary": "Sync a mirrored repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoNewPinAllowed",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/new_pin_allowed",
+    "tag": "repository",
+    "summary": "Returns if new Issue Pins are allowed",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "notifyGetRepoList",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/notifications",
+    "tag": "notification",
+    "summary": "List users's notification threads on a specific repo",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "all",
+        "required": false
+      },
+      {
+        "name": "status-types",
+        "required": false
+      },
+      {
+        "name": "subject-type",
+        "required": false
+      },
+      {
+        "name": "since",
+        "required": false
+      },
+      {
+        "name": "before",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "notifyReadRepoList",
+    "method": "PUT",
+    "path": "/repos/{owner}/{repo}/notifications",
+    "tag": "notification",
+    "summary": "Mark notification threads as read, pinned or unread on a specific repo",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "all",
+        "required": false
+      },
+      {
+        "name": "status-types",
+        "required": false
+      },
+      {
+        "name": "to-status",
+        "required": false
+      },
+      {
+        "name": "last_read_at",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListPullRequests",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/pulls",
+    "tag": "repository",
+    "summary": "List a repo's pull requests",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "state",
+        "required": false
+      },
+      {
+        "name": "sort",
+        "required": false
+      },
+      {
+        "name": "milestone",
+        "required": false
+      },
+      {
+        "name": "labels",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCreatePullRequest",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/pulls",
+    "tag": "repository",
+    "summary": "Create a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoListPinnedPullRequests",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/pulls/pinned",
+    "tag": "repository",
+    "summary": "List a repo's pinned pull requests",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetPullRequestByBaseHead",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/pulls/{base}/{head}",
+    "tag": "repository",
+    "summary": "Get a pull request by base and head",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "base",
+        "required": true
+      },
+      {
+        "name": "head",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetPullRequest",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/pulls/{index}",
+    "tag": "repository",
+    "summary": "Get a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoEditPullRequest",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/pulls/{index}",
+    "tag": "repository",
+    "summary": "Update a pull request. If using deadline only the date will be taken into account, and time of day ignored.",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoDownloadPullDiffOrPatch",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/pulls/{index}.{diffType}",
+    "tag": "repository",
+    "summary": "Get a pull request diff or patch",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "diffType",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "binary",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetPullRequestCommits",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/commits",
+    "tag": "repository",
+    "summary": "Get commits for a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      },
+      {
+        "name": "verification",
+        "required": false
+      },
+      {
+        "name": "files",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetPullRequestFiles",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/files",
+    "tag": "repository",
+    "summary": "Get changed files for a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "skip-to",
+        "required": false
+      },
+      {
+        "name": "whitespace",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoPullRequestIsMerged",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/merge",
+    "tag": "repository",
+    "summary": "Check if a pull request has been merged",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoMergePullRequest",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/merge",
+    "tag": "repository",
+    "summary": "Merge a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoCancelScheduledAutoMerge",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/merge",
+    "tag": "repository",
+    "summary": "Cancel the scheduled auto merge for the given pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCreatePullReviewRequests",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/requested_reviewers",
+    "tag": "repository",
+    "summary": "create review requests for a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoDeletePullReviewRequests",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/requested_reviewers",
+    "tag": "repository",
+    "summary": "cancel review requests for a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoListPullReviews",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/reviews",
+    "tag": "repository",
+    "summary": "List all reviews for a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCreatePullReview",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/reviews",
+    "tag": "repository",
+    "summary": "Create a review to an pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetPullReview",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/reviews/{id}",
+    "tag": "repository",
+    "summary": "Get a specific review for a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoSubmitPullReview",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/reviews/{id}",
+    "tag": "repository",
+    "summary": "Submit a pending review to an pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoDeletePullReview",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/reviews/{id}",
+    "tag": "repository",
+    "summary": "Delete a specific review from a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetPullReviewComments",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/reviews/{id}/comments",
+    "tag": "repository",
+    "summary": "Get a specific review for a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDismissPullReview",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/reviews/{id}/dismissals",
+    "tag": "repository",
+    "summary": "Dismiss a review for a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoUnDismissPullReview",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/reviews/{id}/undismissals",
+    "tag": "repository",
+    "summary": "Cancel to dismiss a review for a pull request",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoUpdatePullRequest",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/pulls/{index}/update",
+    "tag": "repository",
+    "summary": "Merge PR's baseBranch into headBranch",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "index",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "style",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListPushMirrors",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/push_mirrors",
+    "tag": "repository",
+    "summary": "Get all push mirrors of the repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoAddPushMirror",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/push_mirrors",
+    "tag": "repository",
+    "summary": "add a push mirror to the repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoPushMirrorSync",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/push_mirrors-sync",
+    "tag": "repository",
+    "summary": "Sync all push mirrored repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetPushMirrorByRemoteName",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/push_mirrors/{name}",
+    "tag": "repository",
+    "summary": "Get push mirror of the repository by remoteName",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "name",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeletePushMirror",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/push_mirrors/{name}",
+    "tag": "repository",
+    "summary": "deletes a push mirror from a repository by remoteName",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "name",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetRawFile",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/raw/{filepath}",
+    "tag": "repository",
+    "summary": "Get a file from a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "filepath",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "ref",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListReleases",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/releases",
+    "tag": "repository",
+    "summary": "List a repo's releases",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "draft",
+        "required": false
+      },
+      {
+        "name": "pre-release",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCreateRelease",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/releases",
+    "tag": "repository",
+    "summary": "Create a release",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetLatestRelease",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/releases/latest",
+    "tag": "repository",
+    "summary": "Gets the most recent non-prerelease, non-draft release of a repository, sorted by created_at",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetReleaseByTag",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/releases/tags/{tag}",
+    "tag": "repository",
+    "summary": "Get a release by tag name",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "tag",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteReleaseByTag",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/releases/tags/{tag}",
+    "tag": "repository",
+    "summary": "Delete a release by tag name",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "tag",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetRelease",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/releases/{id}",
+    "tag": "repository",
+    "summary": "Get a release",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteRelease",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/releases/{id}",
+    "tag": "repository",
+    "summary": "Delete a release",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoEditRelease",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/releases/{id}",
+    "tag": "repository",
+    "summary": "Update a release",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoListReleaseAttachments",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/releases/{id}/assets",
+    "tag": "repository",
+    "summary": "List release's attachments",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCreateReleaseAttachment",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/releases/{id}/assets",
+    "tag": "repository",
+    "summary": "Create a release attachment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "name",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetReleaseAttachment",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/releases/{id}/assets/{attachment_id}",
+    "tag": "repository",
+    "summary": "Get a release attachment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      },
+      {
+        "name": "attachment_id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteReleaseAttachment",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/releases/{id}/assets/{attachment_id}",
+    "tag": "repository",
+    "summary": "Delete a release attachment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      },
+      {
+        "name": "attachment_id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoEditReleaseAttachment",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/releases/{id}/assets/{attachment_id}",
+    "tag": "repository",
+    "summary": "Edit a release attachment",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "id",
+        "required": true
+      },
+      {
+        "name": "attachment_id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetReviewers",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/reviewers",
+    "tag": "repository",
+    "summary": "Return all users that can be requested to review in this repo",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetRunnerRegistrationToken",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/runners/registration-token",
+    "tag": "repository",
+    "summary": "Get a repository's actions runner registration token",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoSigningKey",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/signing-key.gpg",
+    "tag": "repository",
+    "summary": "Get signing-key.gpg for given repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListStargazers",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/stargazers",
+    "tag": "repository",
+    "summary": "List a repo's stargazers",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListStatuses",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/statuses/{sha}",
+    "tag": "repository",
+    "summary": "Get a commit's statuses",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "sha",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "sort",
+        "required": false
+      },
+      {
+        "name": "state",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCreateStatus",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/statuses/{sha}",
+    "tag": "repository",
+    "summary": "Create a commit status",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "sha",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoListSubscribers",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/subscribers",
+    "tag": "repository",
+    "summary": "List a repo's watchers",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentCheckSubscription",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/subscription",
+    "tag": "repository",
+    "summary": "Check if the current user is watching a repo",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentPutSubscription",
+    "method": "PUT",
+    "path": "/repos/{owner}/{repo}/subscription",
+    "tag": "repository",
+    "summary": "Watch a repo",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentDeleteSubscription",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/subscription",
+    "tag": "repository",
+    "summary": "Unwatch a repo",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListTags",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/tags",
+    "tag": "repository",
+    "summary": "List a repository's tags",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCreateTag",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/tags",
+    "tag": "repository",
+    "summary": "Create a new git tag in a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetTag",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/tags/{tag}",
+    "tag": "repository",
+    "summary": "Get the tag of a repository by tag name",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "tag",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteTag",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/tags/{tag}",
+    "tag": "repository",
+    "summary": "Delete a repository's tag by name",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "tag",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListTeams",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/teams",
+    "tag": "repository",
+    "summary": "List a repository's teams",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCheckTeam",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/teams/{team}",
+    "tag": "repository",
+    "summary": "Check if a team is assigned to a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "team",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoAddTeam",
+    "method": "PUT",
+    "path": "/repos/{owner}/{repo}/teams/{team}",
+    "tag": "repository",
+    "summary": "Add a team to a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "team",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteTeam",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/teams/{team}",
+    "tag": "repository",
+    "summary": "Delete a team from a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "team",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoTrackedTimes",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/times",
+    "tag": "repository",
+    "summary": "List a repo's tracked times",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "user",
+        "required": false
+      },
+      {
+        "name": "since",
+        "required": false
+      },
+      {
+        "name": "before",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userTrackedTimes",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/times/{user}",
+    "tag": "repository",
+    "summary": "List a user's tracked times in a repo",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "user",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListTopics",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/topics",
+    "tag": "repository",
+    "summary": "Get list of topics that a repository has",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoUpdateTopics",
+    "method": "PUT",
+    "path": "/repos/{owner}/{repo}/topics",
+    "tag": "repository",
+    "summary": "Replace list of topics for a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoAddTopic",
+    "method": "PUT",
+    "path": "/repos/{owner}/{repo}/topics/{topic}",
+    "tag": "repository",
+    "summary": "Add a topic to a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "topic",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteTopic",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/topics/{topic}",
+    "tag": "repository",
+    "summary": "Delete a topic from a repository",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "topic",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoTransfer",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/transfer",
+    "tag": "repository",
+    "summary": "Transfer a repo ownership",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "acceptRepoTransfer",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/transfer/accept",
+    "tag": "repository",
+    "summary": "Accept a repo transfer",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "rejectRepoTransfer",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/transfer/reject",
+    "tag": "repository",
+    "summary": "Reject a repo transfer",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoCreateWikiPage",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/wiki/new",
+    "tag": "repository",
+    "summary": "Create a wiki page",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetWikiPage",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/wiki/page/{pageName}",
+    "tag": "repository",
+    "summary": "Get a wiki page",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "pageName",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteWikiPage",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/wiki/page/{pageName}",
+    "tag": "repository",
+    "summary": "Delete a wiki page",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "pageName",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoEditWikiPage",
+    "method": "PATCH",
+    "path": "/repos/{owner}/{repo}/wiki/page/{pageName}",
+    "tag": "repository",
+    "summary": "Edit a wiki page",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "pageName",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetWikiPages",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/wiki/pages",
+    "tag": "repository",
+    "summary": "Get all wiki pages",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetWikiPageRevisions",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/wiki/revisions/{pageName}",
+    "tag": "repository",
+    "summary": "Get revisions of a wiki page",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "pageName",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "generateRepo",
+    "method": "POST",
+    "path": "/repos/{template_owner}/{template_repo}/generate",
+    "tag": "repository",
+    "summary": "Create a repository using a template",
+    "pathParams": [
+      {
+        "name": "template_owner",
+        "required": true
+      },
+      {
+        "name": "template_repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoGetByID",
+    "method": "GET",
+    "path": "/repositories/{id}",
+    "tag": "repository",
+    "summary": "Get a repository by id",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getGeneralAPISettings",
+    "method": "GET",
+    "path": "/settings/api",
+    "tag": "settings",
+    "summary": "Get instance's global settings for api",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getGeneralAttachmentSettings",
+    "method": "GET",
+    "path": "/settings/attachment",
+    "tag": "settings",
+    "summary": "Get instance's global settings for Attachment",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getGeneralRepositorySettings",
+    "method": "GET",
+    "path": "/settings/repository",
+    "tag": "settings",
+    "summary": "Get instance's global settings for repositories",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getGeneralUISettings",
+    "method": "GET",
+    "path": "/settings/ui",
+    "tag": "settings",
+    "summary": "Get instance's global settings for ui",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getSigningKey",
+    "method": "GET",
+    "path": "/signing-key.gpg",
+    "tag": "miscellaneous",
+    "summary": "Get default signing-key.gpg",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgGetTeam",
+    "method": "GET",
+    "path": "/teams/{id}",
+    "tag": "organization",
+    "summary": "Get a team",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgDeleteTeam",
+    "method": "DELETE",
+    "path": "/teams/{id}",
+    "tag": "organization",
+    "summary": "Delete a team",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgEditTeam",
+    "method": "PATCH",
+    "path": "/teams/{id}",
+    "tag": "organization",
+    "summary": "Edit a team",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "orgListTeamActivityFeeds",
+    "method": "GET",
+    "path": "/teams/{id}/activities/feeds",
+    "tag": "organization",
+    "summary": "List a team's activity feeds",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "date",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgListTeamMembers",
+    "method": "GET",
+    "path": "/teams/{id}/members",
+    "tag": "organization",
+    "summary": "List a team's members",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgListTeamMember",
+    "method": "GET",
+    "path": "/teams/{id}/members/{username}",
+    "tag": "organization",
+    "summary": "List a particular member of team",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      },
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgAddTeamMember",
+    "method": "PUT",
+    "path": "/teams/{id}/members/{username}",
+    "tag": "organization",
+    "summary": "Add a team member",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      },
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgRemoveTeamMember",
+    "method": "DELETE",
+    "path": "/teams/{id}/members/{username}",
+    "tag": "organization",
+    "summary": "Remove a team member",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      },
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgListTeamRepos",
+    "method": "GET",
+    "path": "/teams/{id}/repos",
+    "tag": "organization",
+    "summary": "List a team's repos",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgListTeamRepo",
+    "method": "GET",
+    "path": "/teams/{id}/repos/{org}/{repo}",
+    "tag": "organization",
+    "summary": "List a particular repo of team",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      },
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgAddTeamRepository",
+    "method": "PUT",
+    "path": "/teams/{id}/repos/{org}/{repo}",
+    "tag": "organization",
+    "summary": "Add a repository to a team",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      },
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgRemoveTeamRepository",
+    "method": "DELETE",
+    "path": "/teams/{id}/repos/{org}/{repo}",
+    "tag": "organization",
+    "summary": "Remove a repository from a team",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      },
+      {
+        "name": "org",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "topicSearch",
+    "method": "GET",
+    "path": "/topics/search",
+    "tag": "repository",
+    "summary": "search topics via keyword",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "q",
+        "required": true
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userGetCurrent",
+    "method": "GET",
+    "path": "/user",
+    "tag": "user",
+    "summary": "Get the authenticated user",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userGetRunnerRegistrationToken",
+    "method": "GET",
+    "path": "/user/actions/runners/registration-token",
+    "tag": "user",
+    "summary": "Get an user's actions runner registration token",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "updateUserSecret",
+    "method": "PUT",
+    "path": "/user/actions/secrets/{secretname}",
+    "tag": "user",
+    "summary": "Create or Update a secret value in a user scope",
+    "pathParams": [
+      {
+        "name": "secretname",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "deleteUserSecret",
+    "method": "DELETE",
+    "path": "/user/actions/secrets/{secretname}",
+    "tag": "user",
+    "summary": "Delete a secret in a user scope",
+    "pathParams": [
+      {
+        "name": "secretname",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getUserVariablesList",
+    "method": "GET",
+    "path": "/user/actions/variables",
+    "tag": "user",
+    "summary": "Get the user-level list of variables which is created by current doer",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "getUserVariable",
+    "method": "GET",
+    "path": "/user/actions/variables/{variablename}",
+    "tag": "user",
+    "summary": "Get a user-level variable which is created by current doer",
+    "pathParams": [
+      {
+        "name": "variablename",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "updateUserVariable",
+    "method": "PUT",
+    "path": "/user/actions/variables/{variablename}",
+    "tag": "user",
+    "summary": "Update a user-level variable which is created by current doer",
+    "pathParams": [
+      {
+        "name": "variablename",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "createUserVariable",
+    "method": "POST",
+    "path": "/user/actions/variables/{variablename}",
+    "tag": "user",
+    "summary": "Create a user-level variable",
+    "pathParams": [
+      {
+        "name": "variablename",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "deleteUserVariable",
+    "method": "DELETE",
+    "path": "/user/actions/variables/{variablename}",
+    "tag": "user",
+    "summary": "Delete a user-level variable which is created by current doer",
+    "pathParams": [
+      {
+        "name": "variablename",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userGetOauth2Application",
+    "method": "GET",
+    "path": "/user/applications/oauth2",
+    "tag": "user",
+    "summary": "List the authenticated user's oauth2 applications",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCreateOAuth2Application",
+    "method": "POST",
+    "path": "/user/applications/oauth2",
+    "tag": "user",
+    "summary": "creates a new OAuth2 application",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "userGetOAuth2Application",
+    "method": "GET",
+    "path": "/user/applications/oauth2/{id}",
+    "tag": "user",
+    "summary": "get an OAuth2 Application",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userDeleteOAuth2Application",
+    "method": "DELETE",
+    "path": "/user/applications/oauth2/{id}",
+    "tag": "user",
+    "summary": "delete an OAuth2 Application",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userUpdateOAuth2Application",
+    "method": "PATCH",
+    "path": "/user/applications/oauth2/{id}",
+    "tag": "user",
+    "summary": "update an OAuth2 Application, this includes regenerating the client secret",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "userUpdateAvatar",
+    "method": "POST",
+    "path": "/user/avatar",
+    "tag": "user",
+    "summary": "Update Avatar",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "userDeleteAvatar",
+    "method": "DELETE",
+    "path": "/user/avatar",
+    "tag": "user",
+    "summary": "Delete Avatar",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userListBlocks",
+    "method": "GET",
+    "path": "/user/blocks",
+    "tag": "user",
+    "summary": "List users blocked by the authenticated user",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCheckUserBlock",
+    "method": "GET",
+    "path": "/user/blocks/{username}",
+    "tag": "user",
+    "summary": "Check if a user is blocked by the authenticated user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userBlockUser",
+    "method": "PUT",
+    "path": "/user/blocks/{username}",
+    "tag": "user",
+    "summary": "Block a user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "note",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userUnblockUser",
+    "method": "DELETE",
+    "path": "/user/blocks/{username}",
+    "tag": "user",
+    "summary": "Unblock a user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userListEmails",
+    "method": "GET",
+    "path": "/user/emails",
+    "tag": "user",
+    "summary": "List the authenticated user's email addresses",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userAddEmail",
+    "method": "POST",
+    "path": "/user/emails",
+    "tag": "user",
+    "summary": "Add email addresses",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "userDeleteEmail",
+    "method": "DELETE",
+    "path": "/user/emails",
+    "tag": "user",
+    "summary": "Delete email addresses",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "userCurrentListFollowers",
+    "method": "GET",
+    "path": "/user/followers",
+    "tag": "user",
+    "summary": "List the authenticated user's followers",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentListFollowing",
+    "method": "GET",
+    "path": "/user/following",
+    "tag": "user",
+    "summary": "List the users that the authenticated user is following",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentCheckFollowing",
+    "method": "GET",
+    "path": "/user/following/{username}",
+    "tag": "user",
+    "summary": "Check whether a user is followed by the authenticated user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentPutFollow",
+    "method": "PUT",
+    "path": "/user/following/{username}",
+    "tag": "user",
+    "summary": "Follow a user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentDeleteFollow",
+    "method": "DELETE",
+    "path": "/user/following/{username}",
+    "tag": "user",
+    "summary": "Unfollow a user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getVerificationToken",
+    "method": "GET",
+    "path": "/user/gpg_key_token",
+    "tag": "user",
+    "summary": "Get a Token to verify",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userVerifyGPGKey",
+    "method": "POST",
+    "path": "/user/gpg_key_verify",
+    "tag": "user",
+    "summary": "Verify a GPG key",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentListGPGKeys",
+    "method": "GET",
+    "path": "/user/gpg_keys",
+    "tag": "user",
+    "summary": "List the authenticated user's GPG keys",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentPostGPGKey",
+    "method": "POST",
+    "path": "/user/gpg_keys",
+    "tag": "user",
+    "summary": "Create a GPG key",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "userCurrentGetGPGKey",
+    "method": "GET",
+    "path": "/user/gpg_keys/{id}",
+    "tag": "user",
+    "summary": "Get a GPG key",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentDeleteGPGKey",
+    "method": "DELETE",
+    "path": "/user/gpg_keys/{id}",
+    "tag": "user",
+    "summary": "Remove a GPG key",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userListHooks",
+    "method": "GET",
+    "path": "/user/hooks",
+    "tag": "user",
+    "summary": "List the authenticated user's webhooks",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCreateHook",
+    "method": "POST",
+    "path": "/user/hooks",
+    "tag": "user",
+    "summary": "Create a hook",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "userGetHook",
+    "method": "GET",
+    "path": "/user/hooks/{id}",
+    "tag": "user",
+    "summary": "Get a hook",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userDeleteHook",
+    "method": "DELETE",
+    "path": "/user/hooks/{id}",
+    "tag": "user",
+    "summary": "Delete a hook",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userEditHook",
+    "method": "PATCH",
+    "path": "/user/hooks/{id}",
+    "tag": "user",
+    "summary": "Update a hook",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "userCurrentListKeys",
+    "method": "GET",
+    "path": "/user/keys",
+    "tag": "user",
+    "summary": "List the authenticated user's public keys",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "fingerprint",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentPostKey",
+    "method": "POST",
+    "path": "/user/keys",
+    "tag": "user",
+    "summary": "Create a public key",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "userCurrentGetKey",
+    "method": "GET",
+    "path": "/user/keys/{id}",
+    "tag": "user",
+    "summary": "Get a public key",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentDeleteKey",
+    "method": "DELETE",
+    "path": "/user/keys/{id}",
+    "tag": "user",
+    "summary": "Delete a public key",
+    "pathParams": [
+      {
+        "name": "id",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgListCurrentUserOrgs",
+    "method": "GET",
+    "path": "/user/orgs",
+    "tag": "organization",
+    "summary": "List the current user's organizations",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentListRepos",
+    "method": "GET",
+    "path": "/user/repos",
+    "tag": "user",
+    "summary": "List the repos that the authenticated user owns",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "createCurrentUserRepo",
+    "method": "POST",
+    "path": "/user/repos",
+    "tag": "repository",
+    "summary": "Create a repository",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "getUserSettings",
+    "method": "GET",
+    "path": "/user/settings",
+    "tag": "user",
+    "summary": "Get user settings",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "updateUserSettings",
+    "method": "PATCH",
+    "path": "/user/settings",
+    "tag": "user",
+    "summary": "Update user settings",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "userCurrentListStarred",
+    "method": "GET",
+    "path": "/user/starred",
+    "tag": "user",
+    "summary": "The repos that the authenticated user has starred",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentCheckStarring",
+    "method": "GET",
+    "path": "/user/starred/{owner}/{repo}",
+    "tag": "user",
+    "summary": "Whether the authenticated is starring the repo",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentPutStar",
+    "method": "PUT",
+    "path": "/user/starred/{owner}/{repo}",
+    "tag": "user",
+    "summary": "Star the given repo",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentDeleteStar",
+    "method": "DELETE",
+    "path": "/user/starred/{owner}/{repo}",
+    "tag": "user",
+    "summary": "Unstar the given repo",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userGetStopWatches",
+    "method": "GET",
+    "path": "/user/stopwatches",
+    "tag": "user",
+    "summary": "Get list of all existing stopwatches",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentListSubscriptions",
+    "method": "GET",
+    "path": "/user/subscriptions",
+    "tag": "user",
+    "summary": "List repositories watched by the authenticated user",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userListTeams",
+    "method": "GET",
+    "path": "/user/teams",
+    "tag": "user",
+    "summary": "List all the teams a user belongs to",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCurrentTrackedTimes",
+    "method": "GET",
+    "path": "/user/times",
+    "tag": "user",
+    "summary": "List the current user's tracked times",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      },
+      {
+        "name": "since",
+        "required": false
+      },
+      {
+        "name": "before",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userSearch",
+    "method": "GET",
+    "path": "/users/search",
+    "tag": "user",
+    "summary": "Search for users",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "q",
+        "required": false
+      },
+      {
+        "name": "uid",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userGet",
+    "method": "GET",
+    "path": "/users/{username}",
+    "tag": "user",
+    "summary": "Get a user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userListActivityFeeds",
+    "method": "GET",
+    "path": "/users/{username}/activities/feeds",
+    "tag": "user",
+    "summary": "List a user's activity feeds",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "only-performed-by",
+        "required": false
+      },
+      {
+        "name": "date",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userListFollowers",
+    "method": "GET",
+    "path": "/users/{username}/followers",
+    "tag": "user",
+    "summary": "List the given user's followers",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userListFollowing",
+    "method": "GET",
+    "path": "/users/{username}/following",
+    "tag": "user",
+    "summary": "List the users that the given user is following",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCheckFollowing",
+    "method": "GET",
+    "path": "/users/{username}/following/{target}",
+    "tag": "user",
+    "summary": "Check if one user is following another user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      },
+      {
+        "name": "target",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userListGPGKeys",
+    "method": "GET",
+    "path": "/users/{username}/gpg_keys",
+    "tag": "user",
+    "summary": "List the given user's GPG keys",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userGetHeatmapData",
+    "method": "GET",
+    "path": "/users/{username}/heatmap",
+    "tag": "user",
+    "summary": "Get a user's heatmap",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userListKeys",
+    "method": "GET",
+    "path": "/users/{username}/keys",
+    "tag": "user",
+    "summary": "List the given user's public keys",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "fingerprint",
+        "required": false
+      },
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgListUserOrgs",
+    "method": "GET",
+    "path": "/users/{username}/orgs",
+    "tag": "organization",
+    "summary": "List a user's organizations",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "orgGetUserPermissions",
+    "method": "GET",
+    "path": "/users/{username}/orgs/{org}/permissions",
+    "tag": "organization",
+    "summary": "Get user permissions in organization",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      },
+      {
+        "name": "org",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "userListRepos",
+    "method": "GET",
+    "path": "/users/{username}/repos",
+    "tag": "user",
+    "summary": "List the repos owned by the given user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userListStarred",
+    "method": "GET",
+    "path": "/users/{username}/starred",
+    "tag": "user",
+    "summary": "The repos that the given user has starred",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userListSubscriptions",
+    "method": "GET",
+    "path": "/users/{username}/subscriptions",
+    "tag": "user",
+    "summary": "List the repositories watched by a user",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userGetTokens",
+    "method": "GET",
+    "path": "/users/{username}/tokens",
+    "tag": "user",
+    "summary": "List the authenticated user's access tokens",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "userCreateToken",
+    "method": "POST",
+    "path": "/users/{username}/tokens",
+    "tag": "user",
+    "summary": "Create an access token",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "userDeleteAccessToken",
+    "method": "DELETE",
+    "path": "/users/{username}/tokens/{token}",
+    "tag": "user",
+    "summary": "delete an access token",
+    "pathParams": [
+      {
+        "name": "username",
+        "required": true
+      },
+      {
+        "name": "token",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "getVersion",
+    "method": "GET",
+    "path": "/version",
+    "tag": "miscellaneous",
+    "summary": "Returns the version of the Gitea application",
+    "pathParams": [],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListActionTasks",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/actions/tasks",
+    "tag": "repository",
+    "summary": "List Actions tasks (Gitea 1.23+)",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoListActionRuns",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/actions/runs",
+    "tag": "repository",
+    "summary": "List Actions runs (Gitea 1.24+)",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "required": false
+      },
+      {
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoGetActionRun",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/actions/runs/{run}",
+    "tag": "repository",
+    "summary": "Get an Actions run (Gitea 1.24+)",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "run",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDeleteActionRun",
+    "method": "DELETE",
+    "path": "/repos/{owner}/{repo}/actions/runs/{run}",
+    "tag": "repository",
+    "summary": "Delete an Actions run (Gitea 1.24+)",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "run",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoRerunActionRun",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/actions/runs/{run}/rerun",
+    "tag": "repository",
+    "summary": "Rerun an Actions run (Gitea 1.24+)",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "run",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  },
+  {
+    "operationId": "repoDispatchWorkflow",
+    "method": "POST",
+    "path": "/repos/{owner}/{repo}/actions/workflows/{workflow}/dispatches",
+    "tag": "repository",
+    "summary": "Dispatch a workflow (Gitea 1.24+)",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      },
+      {
+        "name": "workflow",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": true
+  },
+  {
+    "operationId": "repoListActionArtifacts",
+    "method": "GET",
+    "path": "/repos/{owner}/{repo}/actions/artifacts",
+    "tag": "repository",
+    "summary": "List Actions artifacts (Gitea 1.24+)",
+    "pathParams": [
+      {
+        "name": "owner",
+        "required": true
+      },
+      {
+        "name": "repo",
+        "required": true
+      }
+    ],
+    "queryParams": [],
+    "hasBody": false
+  }
+]

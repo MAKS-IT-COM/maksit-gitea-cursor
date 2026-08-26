@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "gitea": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/server/dist/index.js"],
+      "env": {
+        "GITEA_URL": "${GITEA_URL}",
+        "GITEA_TOKEN": "${GITEA_TOKEN}",
+        "GITEA_READ_ONLY": "${GITEA_READ_ONLY}",
+        "GITEA_ENABLE_ADMIN": "${GITEA_ENABLE_ADMIN}",
+        "GITEA_ENABLE_RAW": "${GITEA_ENABLE_RAW}",
+        "GITEA_ENABLE_SECRETS": "${GITEA_ENABLE_SECRETS}",
+        "GITEA_ALLOW_HTTP": "${GITEA_ALLOW_HTTP}"
+      }
+    }
+  }
+}

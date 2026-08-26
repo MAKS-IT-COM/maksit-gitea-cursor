@@ -1,0 +1,33 @@
+{
+  "name": "maksit-gitea-cursor",
+  "version": "0.1.0",
+  "description": "Cursor plugin and MCP server for self-hosted Gitea",
+  "type": "module",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/MAKS-IT-COM/maksit-gitea-cursor",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MAKS-IT-COM/maksit-gitea-cursor.git"
+  },
+  "bin": {
+    "maksit-gitea-cursor": "./server/dist/index.js"
+  },
+  "scripts": {
+    "build": "npm run build --prefix server",
+    "start": "node server/dist/index.js",
+    "dev": "npm run dev --prefix server",
+    "test": "npm test --prefix server",
+    "validate": "node scripts/validate-plugin.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["gitea", "mcp", "cursor", "git"],
+  "files": [
+    "server/dist",
+    "server/package.json",
+    "mcp.json",
+    "README.md",
+    "LICENSE"
+  ]
+}
