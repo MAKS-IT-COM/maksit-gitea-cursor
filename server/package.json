@@ -1,6 +1,6 @@
 {
   "name": "maksit-gitea-cursor-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for self-hosted Gitea",
   "type": "module",
   "license": "Apache-2.0",
@@ -12,7 +12,8 @@
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
     "test": "tsx --test src/client.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke-mcp.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -118,12 +118,23 @@ For anything else:
 2. `gitea_call` — invoke the `operationId`
 3. `gitea_request` — only if `GITEA_ENABLE_RAW=true`
 
-## Security
+## Support
+
+- Questions and bugs: [GitHub Issues](https://github.com/MAKS-IT-COM/maksit-gitea-cursor/issues)
+- Security reports: [SECURITY.md](SECURITY.md) or [maksym.sadovnychyy@gmail.com](mailto:maksym.sadovnychyy@gmail.com)
+
+## Security and privacy
 
 - Tokens stay in Cursor plugin variables / your env. They are not stored in this repo.
 - Paths reject absolute URLs and `..` segments. Redirects that leave `{GITEA_URL}/api/v1` are refused.
 - HTTPS is required except localhost.
-- See [SECURITY.md](SECURITY.md) to report issues.
+- See [SECURITY.md](SECURITY.md) to report issues and [PRIVACY.md](PRIVACY.md) for data handling (requests go only to your `GITEA_URL`; Maks IT does not receive or train on plugin data).
+
+## Screenshots
+
+| Configure | Tools |
+| --- | --- |
+| ![Plugin variables](assets/screenshot-configure.jpg) | ![MCP tools](assets/screenshot-tools.jpg) |
 
 ## Publish
 

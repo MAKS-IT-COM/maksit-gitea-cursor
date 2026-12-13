@@ -1,7 +1,7 @@
 {
   "name": "maksit-gitea-cursor",
   "displayName": "MaksIT Gitea",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Gitea integration for Cursor — repositories, issues, pull requests, code review, Actions, and releases on any self-hosted instance.",
   "author": {
     "name": "Maks IT",

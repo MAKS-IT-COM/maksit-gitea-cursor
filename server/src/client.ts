@@ -131,7 +131,7 @@ export class GiteaClient {
     const headers: Record<string, string> = {
       Authorization: `token ${this.token}`,
       Accept: "application/json",
-      "User-Agent": "maksit-gitea-cursor/0.1.0",
+      "User-Agent": "maksit-gitea-cursor/0.1.1",
       ...options.headers,
     };
 

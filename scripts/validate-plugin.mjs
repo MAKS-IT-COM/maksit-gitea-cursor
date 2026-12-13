@@ -114,6 +114,7 @@ async function main() {
   if (!(await pathExists(path.join(root, "LICENSE")))) addError("LICENSE is missing");
   if (!(await pathExists(path.join(root, "README.md")))) addError("README.md is missing");
   if (!(await pathExists(path.join(root, "SECURITY.md")))) addError("SECURITY.md is missing");
+  if (!(await pathExists(path.join(root, "PRIVACY.md")))) addError("PRIVACY.md is missing");
 
   const skillDirs = await fs.readdir(path.join(root, "skills")).catch(() => []);
   for (const name of skillDirs) {

@@ -21585,7 +21585,7 @@ var GiteaClient = class {
     const headers = {
       Authorization: `token ${this.token}`,
       Accept: "application/json",
-      "User-Agent": "maksit-gitea-cursor/0.1.0",
+      "User-Agent": "maksit-gitea-cursor/0.1.1",
       ...options.headers
     };
     let body;
@@ -31600,7 +31600,7 @@ function registerPrompts(server) {
 }
 
 // src/index.ts
-var VERSION = "0.1.0";
+var VERSION = "0.1.1";
 async function main() {
   const config2 = loadConfig();
   const client = new GiteaClient(config2);

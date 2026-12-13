@@ -4,7 +4,7 @@ import { GiteaClient, loadConfig } from "./client.js";
 import { formatPolicy } from "./policy.js";
 import { registerPrompts, registerTools } from "./tools.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 
 async function main(): Promise<void> {
   const config = loadConfig();

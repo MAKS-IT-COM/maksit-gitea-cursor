@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-13
+
+- Document data handling in `PRIVACY.md` (requests stay on `{GITEA_URL}/api/v1`; no vendor telemetry or model training).
+- Link support, privacy, and listing screenshots from the README.
+
 ## 0.1.0 — 2026-08-26
 
 - Initial Cursor plugin: MCP server, skills, agents, and commands.
