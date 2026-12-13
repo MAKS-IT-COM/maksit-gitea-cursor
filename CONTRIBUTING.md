@@ -34,8 +34,21 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.cursor\plugins\local\maksit
 3. Confirm `server/dist/index.js` is built and committed (source maps are gitignored).
 4. Run `npm test`, `npm run build`, and `node scripts/validate-plugin.mjs`.
 5. Confirm [PRIVACY.md](PRIVACY.md) still matches how the MCP server sends requests.
-6. Submit at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish). Official listing is curated; also consider [cursor.directory](https://cursor.directory).
-7. After a listed plugin changes, bump `version` in `.cursor-plugin/plugin.json` and request a re-index on the same publish form.
+6. Submit at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish) while signed in to Cursor. Official listing is curated.
+7. Also list on [cursor.directory/plugins/new](https://cursor.directory/plugins/new) (GitHub or Google sign-in). Auto-detect from the public repo URL below.
+8. After a listed plugin changes, bump `version` in `.cursor-plugin/plugin.json` and request a re-index on the same publish form.
+
+Repository URL for both forms:
+
+```text
+https://github.com/MAKS-IT-COM/maksit-gitea-cursor
+```
+
+Suggested listing text:
+
+- **Name:** MaksIT Gitea (`maksit-gitea-cursor`)
+- **Contact:** maksym.sadovnychyy@gmail.com
+- **Summary:** Cursor plugin for self-hosted Gitea: MCP tools plus skills, agents, and commands for repos, issues, pull requests, Actions, and releases. Each user sets their own `GITEA_URL` and token. Traffic stays on `{GITEA_URL}/api/v1`. Admin, raw, and secret APIs are opt-in. Privacy: [PRIVACY.md](PRIVACY.md).
 
 Keep examples generic (`https://git.example.com`). Do not commit instance hostnames, tokens, or local user paths.
 
